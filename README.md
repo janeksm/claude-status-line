@@ -17,7 +17,7 @@ On a 1M window, 120k tokens is 12% of the window. Quality already drops as conte
 |---|---|---|
 | green | under 100k tokens | |
 | orange | 100k tokens or more | `trim soon ⚠` |
-| red | Claude Code's auto-compact meter at 80% (about 320k on 1M models, 160k on 200K) | `new session ⚠` |
+| red | Claude Code's auto-compact meter at 80% (about 320k on 1M models, 160k on 200K) | `rotate session ⚠` |
 
 ## Contents
 

@@ -61,7 +61,7 @@ def git_info(cwd, session_id):
 WARN_TOKENS = 100_000
 CRIT_PCT = 80
 TIER_COLOR = {"ok": "32", "warn": "38;5;208", "crit": "38;5;196"}
-TIER_HINT = {"ok": "", "warn": "trim soon ⚠", "crit": "new session ⚠"}
+TIER_HINT = {"ok": "", "warn": "trim soon ⚠", "crit": "rotate session ⚠"}
 INPUT_FIELDS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
 def parse_input(raw):
     """Claude Code sends UTF-8 JSON; decode bytes so a legacy Windows code page cannot garble paths."""

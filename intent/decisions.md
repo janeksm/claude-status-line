@@ -23,7 +23,7 @@ Choices that the code does not show, with the reason.
   window (since 2.1.336), not of the full window, and compaction runs near 92% of it (367K of
   400K). Two labels for it ("to compact", "auto-compact 30%") both misled readers. The line
   shows tokens; the percent only decides red.
-- **Hints:** "trim soon ⚠" is kept from the first version. Red was "compact now ⚠"; it is now "new session ⚠", because compacting a session near 320k sends all of it to the model again, while a new session starts from zero.
+- **Hints:** "trim soon ⚠" is kept from the first version. Red was "compact now ⚠"; it is now "rotate session ⚠", because compacting a session near 320k sends all of it to the model again, while a new session starts from zero.
 - **Input tokens only.** The count is `total_input_tokens` (input plus cache reads and writes),
   as the docs define it. Older Claude Code lacks it; the input side of `current_usage` is
   the fallback. Output tokens were counted before; they are left out now to match the docs.
