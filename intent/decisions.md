@@ -16,14 +16,16 @@ Choices that the code does not show, with the reason.
   default on 1M models, compacting near 367K; [statusline docs](https://code.claude.com/docs/en/statusline),
   [model config](https://code.claude.com/docs/en/model-config)). The first version's fixed
   160k red line fits 200K windows but fires about 200k tokens before compaction on 1M. 80% of
-  the meter scales with the window and leaves time to run `/compact <hint>` yourself; the
-  guide notes the model "is at its least intelligent point when compacting", and a hint
-  steers what is kept.
+  the meter scales with the window and comes before auto-compact, so there is time to
+  rotate the session instead. The guide notes the model "is at its least intelligent point
+  when compacting".
 - **No percent on screen.** Claude Code's `used_percentage` is a share of the auto-compact
   window (since 2.1.336), not of the full window, and compaction runs near 92% of it (367K of
   400K). Two labels for it ("to compact", "auto-compact 30%") both misled readers. The line
   shows tokens; the percent only decides red.
-- **Hints:** "trim soon ⚠" is kept from the first version. Red was "compact now ⚠"; it is now "rotate session ⚠", because compacting a session near 320k sends all of it to the model again, while a new session starts from zero.
+- **Hints:** "trim soon ⚠" is kept from the first version. Red was "compact now ⚠"; it is
+  now "rotate session ⚠", because compacting a session near 320k sends all of it to the
+  model again, while a new session starts from zero.
 - **Input tokens only.** The count is `total_input_tokens` (input plus cache reads and writes),
   as the docs define it. Older Claude Code lacks it; the input side of `current_usage` is
   the fallback. Output tokens were counted before; they are left out now to match the docs.

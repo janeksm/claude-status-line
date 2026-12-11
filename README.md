@@ -1,7 +1,9 @@
 # claude-status-line
 
-A status line for [Claude Code](https://code.claude.com) that tells you when a session
-has grown too big, measured in tokens, not in percent of the window.
+A status line for [Claude Code](https://code.claude.com). It shows which folder, git branch,
+model and effort a session uses, and tells you when the session has grown too big, measured
+in tokens, not in percent of the window. With several sessions open, each one shows where
+it works and how big it is.
 
 ```text
 .../ai-skills/claude-status-line  ⎇ main*  Opus 5.5 🧠 high  ctx 120k  trim soon ⚠
@@ -42,8 +44,9 @@ Claude Code  --stdin JSON-->  statusline.py  --one line-->  bottom of the termin
    Claude Code 2.1.336; 400K by default on 1M models) decides red but is not shown, because
    a percent of a window you cannot see is easy to misread.
 4. Orange at 100k is a heuristic: no published source names a token count where quality
-   starts to drop. Red at 80% gives you time to run `/compact <what to keep>` yourself
-   before auto-compact does it without a hint.
+   starts to drop. Red at 80% comes before auto-compact, so you can rotate the session:
+   note what matters and start a new one. Compacting a session this big sends all of it to
+   the model again.
 
 The reasons, with sources: [intent/decisions.md](intent/decisions.md).
 
