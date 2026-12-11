@@ -79,7 +79,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 330k  compact now ⚠",
+    "expect": "/a/b  Opus 5.5  ctx 330k  new session ⚠",
     "tier": "crit"
   },
   {
@@ -117,7 +117,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Sonnet 4.6  ctx 140k  compact now ⚠",
+    "expect": "/a/b  Sonnet 4.6  ctx 140k  new session ⚠",
     "tier": "crit"
   },
   {
