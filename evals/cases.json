@@ -73,13 +73,13 @@
         "display_name": "Opus 5.5"
       },
       "context_window": {
-        "total_input_tokens": 300000,
+        "total_input_tokens": 330000,
         "context_window_size": 1000000,
         "used_percentage": 82
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 300k/1M · 82% to compact  /compact now ⚠",
+    "expect": "/a/b  Opus 5.5  ctx 330k/1M · 82% to compact  /compact now ⚠",
     "tier": "crit"
   },
   {
