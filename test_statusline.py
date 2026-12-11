@@ -60,16 +60,6 @@ class Tier(unittest.TestCase):
         self.assertEqual(t(300_000, None), "warn")  # no percent: never red
 
 
-class Version(unittest.TestCase):
-    def test_compact_semantics(self):
-        f = statusline.pct_is_to_compact
-        self.assertTrue(f("2.1.336"))
-        self.assertTrue(f("2.2.0"))
-        self.assertFalse(f("2.1.335"))
-        self.assertFalse(f(None))
-        self.assertFalse(f("dev"))
-
-
 class Stdin(unittest.TestCase):
     def test_utf8_path_from_bytes(self):
         raw = json.dumps({"cwd": "/w/Jānis/proj"}, ensure_ascii=False).encode("utf-8")

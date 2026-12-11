@@ -35,7 +35,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 60k/1M · auto-compact 15%",
+    "expect": "/a/b  Opus 5.5  ctx 60k",
     "tier": "ok"
   },
   {
@@ -60,7 +60,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 120k/1M · auto-compact 30%  new task? /clear",
+    "expect": "/a/b  Opus 5.5  ctx 120k  trim soon ⚠",
     "tier": "warn"
   },
   {
@@ -79,7 +79,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 330k/1M · auto-compact 82%  /compact now ⚠",
+    "expect": "/a/b  Opus 5.5  ctx 330k  compact now ⚠",
     "tier": "crit"
   },
   {
@@ -98,7 +98,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Sonnet 4.6  ctx 90k/200k · auto-compact 54%",
+    "expect": "/a/b  Sonnet 4.6  ctx 90k",
     "tier": "ok"
   },
   {
@@ -117,7 +117,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Sonnet 4.6  ctx 140k/200k · auto-compact 84%  /compact now ⚠",
+    "expect": "/a/b  Sonnet 4.6  ctx 140k  compact now ⚠",
     "tier": "crit"
   },
   {
@@ -146,7 +146,7 @@
     "tier": null
   },
   {
-    "name": "older Claude Code (before 2.1.336): no total_input_tokens, % is of the full window, output excluded",
+    "name": "older Claude Code: no total_input_tokens, input side of current_usage, output excluded",
     "input": {
       "workspace": {
         "current_dir": "/a/b"
@@ -166,11 +166,11 @@
       },
       "version": "2.1.300"
     },
-    "expect": "/a/b  Opus 5.5  ctx 122k/200k · 61%  new task? /clear",
+    "expect": "/a/b  Opus 5.5  ctx 122k  trim soon ⚠",
     "tier": "warn"
   },
   {
-    "name": "percent missing: tokens only",
+    "name": "percent missing: tokens decide, never red",
     "input": {
       "workspace": {
         "current_dir": "/a/b"
@@ -183,7 +183,7 @@
         "context_window_size": 1000000
       }
     },
-    "expect": "/a/b  Opus 5.5  ctx 120k/1M  new task? /clear",
+    "expect": "/a/b  Opus 5.5  ctx 120k  trim soon ⚠",
     "tier": "warn"
   },
   {
@@ -208,7 +208,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5 🧠 high  ctx 1k/1M · auto-compact 0%",
+    "expect": "/a/b  Opus 5.5 🧠 high  ctx 1k",
     "tier": "ok"
   },
   {
@@ -229,7 +229,7 @@
     "tier": null
   },
   {
-    "name": "version unknown: neutral percent label",
+    "name": "version unknown: same line, the percent is never shown",
     "input": {
       "workspace": {
         "current_dir": "/a/b"
@@ -243,7 +243,7 @@
         "used_percentage": 6
       }
     },
-    "expect": "/a/b  Opus 5.5  ctx 60k/1M · 6%",
+    "expect": "/a/b  Opus 5.5  ctx 60k",
     "tier": "ok"
   }
 ]

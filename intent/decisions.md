@@ -9,22 +9,21 @@ Choices that the code does not show, with the reason.
   Neither names a token count where it starts.
 - **100k tokens is a heuristic.** No published source gives a threshold. 100k is a starting
   point, not a measured value; change `WARN_TOKENS` if yours differs, and use
-  `evals/replay.py` to see how your own sessions sit against it. The hint is
-  "new task? /clear", because Anthropic's guide says "when you start a new task, you should
-  also start a new session".
-- **Red at 80% of the auto-compact window** (about 320k on 1M models by default). Since Claude Code 2.1.336, `used_percentage` is
-  measured against the auto-compact window (400K by default on 1M models, compacting near
-  367K), not the full window ([statusline docs](https://code.claude.com/docs/en/statusline),
-  [model config](https://code.claude.com/docs/en/model-config)). Red there gives time to run
-  `/compact <hint>` yourself; the guide notes the model "is at its least intelligent point
-  when compacting", and a hint steers what is kept. A fixed 160k red line, as in the first
-  version, came too late on 200K windows.
-- **"auto-compact N%" only when the version says so.** The input JSON carries `version`.
-  From 2.1.336 on, the percent is labeled "auto-compact"; older or unknown versions show a
-  plain percent, because there it is a share of the full window. It is a meter of the
-  auto-compact window, not distance to compaction: compaction runs near 92% of it (367K of
-  400K). With auto-compact turned off, Claude Code measures against the full window again;
-  the label cannot tell.
+  `evals/replay.py` to see how your own sessions sit against it. Anthropic's guide says "when you start a new task, you should
+  also start a new session", which is the usual way to trim.
+- **Red at 80% of the auto-compact window** (about 320k on 1M models by default, 160k on
+  200K). Claude Code's `used_percentage` measures against that window since 2.1.336 (400K by
+  default on 1M models, compacting near 367K; [statusline docs](https://code.claude.com/docs/en/statusline),
+  [model config](https://code.claude.com/docs/en/model-config)). The first version's fixed
+  160k red line fits 200K windows but fires about 200k tokens before compaction on 1M. 80% of
+  the meter scales with the window and leaves time to run `/compact <hint>` yourself; the
+  guide notes the model "is at its least intelligent point when compacting", and a hint
+  steers what is kept.
+- **No percent on screen.** Claude Code's `used_percentage` is a share of the auto-compact
+  window (since 2.1.336), not of the full window, and compaction runs near 92% of it (367K of
+  400K). Two labels for it ("to compact", "auto-compact 30%") both misled readers. The line
+  shows tokens; the percent only decides red.
+- **Hints kept from the first version:** "trim soon ⚠" and "compact now ⚠".
 - **Input tokens only.** The count is `total_input_tokens` (input plus cache reads and writes),
   as the docs define it. Older Claude Code lacks it; the input side of `current_usage` is
   the fallback. Output tokens were counted before; they are left out now to match the docs.

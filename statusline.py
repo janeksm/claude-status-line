@@ -61,19 +61,8 @@ def git_info(cwd, session_id):
 WARN_TOKENS = 100_000
 CRIT_PCT = 80
 TIER_COLOR = {"ok": "32", "warn": "38;5;208", "crit": "38;5;196"}
-TIER_HINT = {"ok": "", "warn": "new task? /clear", "crit": "/compact now ⚠"}
+TIER_HINT = {"ok": "", "warn": "trim soon ⚠", "crit": "compact now ⚠"}
 INPUT_FIELDS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
-# From this Claude Code version on, used_percentage is a share of the auto-compact window.
-COMPACT_PCT_SINCE = (2, 1, 336)
-
-
-def pct_is_to_compact(version):
-    try:
-        return tuple(int(p) for p in str(version).split(".")[:3]) >= COMPACT_PCT_SINCE
-    except ValueError:
-        return False
-
-
 def parse_input(raw):
     """Claude Code sends UTF-8 JSON; decode bytes so a legacy Windows code page cannot garble paths."""
     try:
@@ -148,14 +137,9 @@ def render(data, git=None):
 
     tokens = context_tokens(ctx)
     if tokens is not None:
-        pct = ctx.get("used_percentage")
-        size = ctx.get("context_window_size")
-        level = tier(tokens, pct)
+        # Only tokens are shown; Claude Code's percent drives red but is not printed.
+        level = tier(tokens, ctx.get("used_percentage"))
         label = f"ctx {fmt_tokens(tokens)}"
-        if isinstance(size, (int, float)) and size:
-            label += f"/{fmt_tokens(int(size))}"
-        if isinstance(pct, (int, float)):
-            label += (f" · auto-compact {int(pct)}%" if pct_is_to_compact(data.get("version")) else f" · {int(pct)}%")
         c = TIER_COLOR[level]
         parts.append(color(c, label))
         if TIER_HINT[level]:

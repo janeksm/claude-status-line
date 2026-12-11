@@ -4,11 +4,11 @@ A status line for [Claude Code](https://code.claude.com) that tells you when a s
 has grown too big, measured in tokens, not in percent of the window.
 
 ```text
-.../ai-skills/claude-status-line  ⎇ main*  Opus 5.5 🧠 high  ctx 120k/1M · auto-compact 30%  new task? /clear
+.../ai-skills/claude-status-line  ⎇ main*  Opus 5.5 🧠 high  ctx 120k  trim soon ⚠
 ```
 
 Left to right: folder, git branch (`*` means uncommitted changes), model with thinking and
-effort, tokens in context against the window, Claude Code's auto-compact meter, and a hint.
+effort, tokens in context, and a hint.
 
 On a 1M window, 120k tokens is 12% of the window. Quality already drops as context grows
 (context rot), so a small percent says little. This line picks its colour by tokens:
@@ -16,8 +16,8 @@ On a 1M window, 120k tokens is 12% of the window. Quality already drops as conte
 | Colour | When | Hint |
 |---|---|---|
 | green | under 100k tokens | |
-| orange | 100k tokens or more | `new task? /clear` |
-| red | auto-compact meter at 80% (about 320k on 1M models by default) | `/compact now ⚠` |
+| orange | 100k tokens or more | `trim soon ⚠` |
+| red | Claude Code's auto-compact meter at 80% (about 320k on 1M models, 160k on 200K) | `compact now ⚠` |
 
 ## Contents
 
@@ -32,15 +32,15 @@ On a 1M window, 120k tokens is 12% of the window. Quality already drops as conte
 ```text
 Claude Code  --stdin JSON-->  statusline.py  --one line-->  bottom of the terminal
 (after each message)          reads context_window,          colour by tokens,
-                              model, effort, git (cached 3s) red at 80% of auto-compact meter
+                              model, effort, git (cached 3s) red at 80% of auto-compact
 ```
 
 1. Claude Code runs the command after each message and pipes a JSON object to it
    ([statusline docs](https://code.claude.com/docs/en/statusline)).
 2. Tokens come from `context_window.total_input_tokens`: input plus cache reads and writes.
-3. `used_percentage` is the share of the auto-compact window (Claude Code 2.1.336 and
-   later). On 1M models that window is 400K by default, and compaction runs near 367K. So
-   the line labels it "auto-compact 30%", not "30% of 1M". Older versions get a plain percent.
+3. Only tokens are printed. `used_percentage` (a share of the auto-compact window since
+   Claude Code 2.1.336; 400K by default on 1M models) decides red but is not shown, because
+   a percent of a window you cannot see is easy to misread.
 4. Orange at 100k is a heuristic: no published source names a token count where quality
    starts to drop. Red at 80% gives you time to run `/compact <what to keep>` yourself
    before auto-compact does it without a hint.
