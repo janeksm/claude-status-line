@@ -1,0 +1,25 @@
+#!/bin/sh
+# Stops a commit that would publish a token, a private key or a home path, or that breaks
+# the tests. Enable once per clone: git config core.hooksPath setup/hooks
+# Scans the staged content, not the working copy.
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+py=python3; $py --version >/dev/null 2>&1 || py=python
+git diff --cached --quiet && exit 0   # nothing staged
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git checkout-index -a --prefix="$tmp/snap/"
+pattern='sk-ant-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|[A-Za-z]:[\\/]Users[\\/][A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+/|/home/[a-z][a-z0-9_-]+/'
+# NUL-separated names keep spaces intact; deleted files have no content to scan.
+git diff --cached --name-only -z --diff-filter=ACMR -- . ':!setup/hooks/pre-commit' > "$tmp/files"
+if [ -s "$tmp/files" ]; then
+  set +e
+  (cd "$tmp/snap" && xargs -0 grep -nHE -- "$pattern" < "$tmp/files") > "$tmp/hits" 2> "$tmp/err"
+  set -e
+  if [ -s "$tmp/err" ]; then cat "$tmp/err"; echo "pre-commit: scan failed"; exit 1; fi
+  if [ -s "$tmp/hits" ]; then cat "$tmp/hits"; echo "pre-commit: token, key or home path above; remove it"; exit 1; fi
+fi
+# Any staged change, deletions included, runs the tests on the staged tree.
+(cd "$tmp/snap" && $py -I test_statusline.py >/dev/null 2>&1 && $py -I setup/test_install.py >/dev/null 2>&1) || {
+  echo "pre-commit: tests fail on the staged code, run: $py -I test_statusline.py; $py -I setup/test_install.py"; exit 1; }

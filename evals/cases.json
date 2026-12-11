@@ -1,0 +1,249 @@
+[
+  {
+    "name": "fresh session, no usage yet",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "total_input_tokens": 0,
+        "context_window_size": 1000000,
+        "used_percentage": null,
+        "current_usage": null
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Opus 5.5",
+    "tier": null
+  },
+  {
+    "name": "1M window, early",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "total_input_tokens": 60000,
+        "context_window_size": 1000000,
+        "used_percentage": 15
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Opus 5.5  ctx 60k/1M · 15% to compact",
+    "tier": "ok"
+  },
+  {
+    "name": "1M window, past 100k: % is of the auto-compact window, not of 1M",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "total_input_tokens": 120000,
+        "context_window_size": 1000000,
+        "used_percentage": 30,
+        "current_usage": {
+          "input_tokens": 5,
+          "output_tokens": 2000,
+          "cache_creation_input_tokens": 5000,
+          "cache_read_input_tokens": 114995
+        }
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Opus 5.5  ctx 120k/1M · 30% to compact  new task? /clear",
+    "tier": "warn"
+  },
+  {
+    "name": "1M window, near auto-compact",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "total_input_tokens": 300000,
+        "context_window_size": 1000000,
+        "used_percentage": 82
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Opus 5.5  ctx 300k/1M · 82% to compact  /compact now ⚠",
+    "tier": "crit"
+  },
+  {
+    "name": "200k window, under 100k",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Sonnet 4.6"
+      },
+      "context_window": {
+        "total_input_tokens": 90000,
+        "context_window_size": 200000,
+        "used_percentage": 54
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Sonnet 4.6  ctx 90k/200k · 54% to compact",
+    "tier": "ok"
+  },
+  {
+    "name": "200k window, near auto-compact goes red before 160k",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Sonnet 4.6"
+      },
+      "context_window": {
+        "total_input_tokens": 140000,
+        "context_window_size": 200000,
+        "used_percentage": 84
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Sonnet 4.6  ctx 140k/200k · 84% to compact  /compact now ⚠",
+    "tier": "crit"
+  },
+  {
+    "name": "after /compact: usage all zeros is treated as empty",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "total_input_tokens": 0,
+        "context_window_size": 1000000,
+        "used_percentage": 0,
+        "current_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Opus 5.5",
+    "tier": null
+  },
+  {
+    "name": "older Claude Code (before 2.1.336): no total_input_tokens, % is of the full window, output excluded",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "context_window_size": 200000,
+        "used_percentage": 61,
+        "current_usage": {
+          "input_tokens": 2000,
+          "output_tokens": 9000,
+          "cache_creation_input_tokens": 20000,
+          "cache_read_input_tokens": 100000
+        }
+      },
+      "version": "2.1.300"
+    },
+    "expect": "/a/b  Opus 5.5  ctx 122k/200k · 61%  new task? /clear",
+    "tier": "warn"
+  },
+  {
+    "name": "percent missing: tokens only",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "total_input_tokens": 120000,
+        "context_window_size": 1000000
+      }
+    },
+    "expect": "/a/b  Opus 5.5  ctx 120k/1M  new task? /clear",
+    "tier": "warn"
+  },
+  {
+    "name": "thinking and effort sit next to the model",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "thinking": {
+        "enabled": true
+      },
+      "effort": {
+        "level": "high"
+      },
+      "context_window": {
+        "total_input_tokens": 1500,
+        "context_window_size": 1000000,
+        "used_percentage": 0
+      },
+      "version": "2.1.345"
+    },
+    "expect": "/a/b  Opus 5.5 🧠 high  ctx 1k/1M · 0% to compact",
+    "tier": "ok"
+  },
+  {
+    "name": "long path keeps the last two folders",
+    "input": {
+      "cwd": "/w/ai-skills/claude-status-line/sub",
+      "model": {
+        "display_name": "Opus 5.5"
+      }
+    },
+    "expect": ".../claude-status-line/sub  Opus 5.5",
+    "tier": null
+  },
+  {
+    "name": "empty stdin",
+    "input": {},
+    "expect": "(cwd)  ?",
+    "tier": null
+  },
+  {
+    "name": "version unknown: neutral percent label",
+    "input": {
+      "workspace": {
+        "current_dir": "/a/b"
+      },
+      "model": {
+        "display_name": "Opus 5.5"
+      },
+      "context_window": {
+        "total_input_tokens": 60000,
+        "context_window_size": 1000000,
+        "used_percentage": 6
+      }
+    },
+    "expect": "/a/b  Opus 5.5  ctx 60k/1M · 6%",
+    "tier": "ok"
+  }
+]
