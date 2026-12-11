@@ -32,6 +32,9 @@ Choices that the code does not show, with the reason.
 - **Settings write: temp file, rename, re-check.** A crash cannot leave half a file, and a
   change by Claude Code between read and write aborts the install. A write in the last
   milliseconds before the rename can still be lost; Claude Code has no lock to take.
+- **Known limits (from review).** A `$` or backtick in the install path is expanded by the
+  shell, because the command quotes the path with double quotes. With auto-compact turned
+  off, `used_percentage` is a share of the full window, so red comes at 80% of that window.
 - **Installer in Python, not sh.** The status line needs Python anyway, and a Python
   installer runs the same on Windows without Git Bash.
 - **The installer tests which Python runs.** On Windows `python3` can be the Microsoft Store
