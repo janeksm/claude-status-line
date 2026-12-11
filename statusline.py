@@ -155,7 +155,7 @@ def render(data, git=None):
         if isinstance(size, (int, float)) and size:
             label += f"/{fmt_tokens(int(size))}"
         if isinstance(pct, (int, float)):
-            label += f" · {int(pct)}%" + (" to compact" if pct_is_to_compact(data.get("version")) else "")
+            label += (f" · auto-compact {int(pct)}%" if pct_is_to_compact(data.get("version")) else f" · {int(pct)}%")
         c = TIER_COLOR[level]
         parts.append(color(c, label))
         if TIER_HINT[level]:

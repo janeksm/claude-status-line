@@ -35,7 +35,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 60k/1M · 15% to compact",
+    "expect": "/a/b  Opus 5.5  ctx 60k/1M · auto-compact 15%",
     "tier": "ok"
   },
   {
@@ -60,7 +60,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 120k/1M · 30% to compact  new task? /clear",
+    "expect": "/a/b  Opus 5.5  ctx 120k/1M · auto-compact 30%  new task? /clear",
     "tier": "warn"
   },
   {
@@ -79,7 +79,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5  ctx 330k/1M · 82% to compact  /compact now ⚠",
+    "expect": "/a/b  Opus 5.5  ctx 330k/1M · auto-compact 82%  /compact now ⚠",
     "tier": "crit"
   },
   {
@@ -98,7 +98,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Sonnet 4.6  ctx 90k/200k · 54% to compact",
+    "expect": "/a/b  Sonnet 4.6  ctx 90k/200k · auto-compact 54%",
     "tier": "ok"
   },
   {
@@ -117,7 +117,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Sonnet 4.6  ctx 140k/200k · 84% to compact  /compact now ⚠",
+    "expect": "/a/b  Sonnet 4.6  ctx 140k/200k · auto-compact 84%  /compact now ⚠",
     "tier": "crit"
   },
   {
@@ -208,7 +208,7 @@
       },
       "version": "2.1.345"
     },
-    "expect": "/a/b  Opus 5.5 🧠 high  ctx 1k/1M · 0% to compact",
+    "expect": "/a/b  Opus 5.5 🧠 high  ctx 1k/1M · auto-compact 0%",
     "tier": "ok"
   },
   {
